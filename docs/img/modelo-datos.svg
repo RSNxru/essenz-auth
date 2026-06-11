@@ -1,0 +1,45 @@
+<svg width="680" height="400" viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, 'Segoe UI', sans-serif">
+  <rect x="0" y="0" width="680" height="400" fill="#ffffff"/>
+
+  <text x="340" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#2C2C2A">Modelo de datos — app users</text>
+
+  <rect x="40" y="60" width="220" height="230" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/>
+  <rect x="40" y="60" width="220" height="32" rx="6" fill="#0F6E56"/>
+  <text x="150" y="81" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">User</text>
+  <text x="52" y="112" font-size="11" font-weight="600" fill="#085041">id · UUID (PK)</text>
+  <text x="52" y="132" font-size="11" font-weight="600" fill="#085041">email · único, es el login</text>
+  <text x="52" y="152" font-size="11" fill="#0F6E56">password · hash PBKDF2</text>
+  <text x="52" y="172" font-size="11" fill="#0F6E56">first_name / last_name</text>
+  <text x="52" y="192" font-size="11" fill="#0F6E56">is_active · bloqueo suave</text>
+  <text x="52" y="212" font-size="11" fill="#0F6E56">is_staff · acceso al admin</text>
+  <text x="52" y="232" font-size="11" fill="#0F6E56">date_joined / last_login</text>
+  <text x="52" y="258" font-size="11" font-weight="600" fill="#085041">roles · M2M → Role</text>
+  <text x="52" y="278" font-size="11" font-weight="600" fill="#085041">profile · 1:1 ← Profile</text>
+
+  <rect x="420" y="60" width="220" height="130" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/>
+  <rect x="420" y="60" width="220" height="32" rx="6" fill="#534AB7"/>
+  <text x="530" y="81" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">Role</text>
+  <text x="432" y="112" font-size="11" font-weight="600" fill="#3C3489">name · único</text>
+  <text x="432" y="132" font-size="11" fill="#534AB7">admin · manager</text>
+  <text x="432" y="150" font-size="11" fill="#534AB7">employee · auditor</text>
+  <text x="432" y="172" font-size="11" fill="#534AB7">description</text>
+
+  <rect x="420" y="230" width="220" height="150" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="1.5"/>
+  <rect x="420" y="230" width="220" height="32" rx="6" fill="#993C1D"/>
+  <text x="530" y="251" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">Profile</text>
+  <text x="432" y="282" font-size="11" font-weight="600" fill="#712B13">user · OneToOne (PK lógica)</text>
+  <text x="432" y="302" font-size="11" fill="#993C1D">phone · job_title</text>
+  <text x="432" y="320" font-size="11" fill="#993C1D">department · avatar</text>
+  <text x="432" y="338" font-size="11" fill="#993C1D">birth_date · timezone</text>
+  <text x="432" y="360" font-size="11" fill="#993C1D">creado por señal post_save</text>
+
+  <line x1="260" y1="125" x2="420" y2="125" stroke="#5F5E5A" stroke-width="1.5"/>
+  <text x="340" y="115" text-anchor="middle" font-size="11" font-weight="600" fill="#444441">N : M</text>
+  <text x="340" y="142" text-anchor="middle" font-size="10" fill="#888780">un usuario, varios roles</text>
+
+  <line x1="260" y1="270" x2="420" y2="295" stroke="#5F5E5A" stroke-width="1.5"/>
+  <text x="330" y="265" text-anchor="middle" font-size="11" font-weight="600" fill="#444441">1 : 1</text>
+  <text x="330" y="292" text-anchor="middle" font-size="10" fill="#888780">siempre existe</text>
+
+  <text x="340" y="392" text-anchor="middle" font-size="10" fill="#888780">Role y Profile heredan de TimeStampedModel: created_at y updated_at automáticos</text>
+</svg>

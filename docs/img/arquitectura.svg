@@ -1,0 +1,51 @@
+<svg width="680" height="430" viewBox="0 0 680 430" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, 'Segoe UI', sans-serif">
+  <rect x="0" y="0" width="680" height="430" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5F5E5A"/>
+    </marker>
+  </defs>
+
+  <text x="340" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="#2C2C2A">Arquitectura de Essenz Auth (desarrollo)</text>
+
+  <rect x="40" y="120" width="170" height="70" rx="6" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1.5"/>
+  <text x="125" y="148" text-anchor="middle" font-size="13" font-weight="600" fill="#2C2C2A">Cliente</text>
+  <text x="125" y="166" text-anchor="middle" font-size="11" fill="#5F5E5A">navegador, Swagger,</text>
+  <text x="125" y="180" text-anchor="middle" font-size="11" fill="#5F5E5A">futuros servicios Essenz</text>
+
+  <rect x="250" y="60" width="400" height="330" rx="8" fill="none" stroke="#888780" stroke-width="1.5" stroke-dasharray="6,5"/>
+  <text x="265" y="85" font-size="12" font-weight="600" fill="#5F5E5A">Docker Compose · red interna</text>
+
+  <rect x="280" y="110" width="200" height="90" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/>
+  <text x="380" y="135" text-anchor="middle" font-size="13" font-weight="600" fill="#085041">essenz_auth_web</text>
+  <text x="380" y="153" text-anchor="middle" font-size="11" fill="#0F6E56">Django 5 + DRF + JWT</text>
+  <text x="380" y="168" text-anchor="middle" font-size="11" fill="#0F6E56">python:3.12-slim</text>
+  <text x="380" y="186" text-anchor="middle" font-size="11" fill="#0F6E56">expone el puerto 8000</text>
+
+  <rect x="280" y="260" width="200" height="80" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.5"/>
+  <text x="380" y="287" text-anchor="middle" font-size="13" font-weight="600" fill="#0C447C">essenz_auth_db</text>
+  <text x="380" y="305" text-anchor="middle" font-size="11" fill="#185FA5">PostgreSQL 16 (alpine)</text>
+  <text x="380" y="322" text-anchor="middle" font-size="11" fill="#185FA5">puerto 5432 + healthcheck</text>
+
+  <path d="M530 280 a40 12 0 0 1 80 0 v50 a40 12 0 0 1 -80 0 z" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.5"/>
+  <ellipse cx="570" cy="280" rx="40" ry="12" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.5"/>
+  <text x="570" y="310" text-anchor="middle" font-size="10" font-weight="600" fill="#633806">volumen</text>
+  <text x="570" y="324" text-anchor="middle" font-size="10" fill="#854F0B">pgdata</text>
+
+  <line x1="210" y1="155" x2="276" y2="155" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="243" y="146" text-anchor="middle" font-size="10" fill="#5F5E5A">HTTP :8000</text>
+
+  <line x1="380" y1="200" x2="380" y2="256" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="395" y="232" font-size="10" fill="#5F5E5A">SQL :5432</text>
+
+  <line x1="480" y1="300" x2="526" y2="302" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="502" y="291" text-anchor="middle" font-size="10" fill="#5F5E5A">persiste</text>
+
+  <rect x="510" y="120" width="140" height="64" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/>
+  <text x="580" y="143" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">código fuente</text>
+  <text x="580" y="160" text-anchor="middle" font-size="10" fill="#534AB7">montado como volumen</text>
+  <text x="580" y="174" text-anchor="middle" font-size="10" fill="#534AB7">.:/app · hot reload</text>
+  <line x1="510" y1="152" x2="484" y2="152" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <text x="340" y="415" text-anchor="middle" font-size="11" fill="#888780">docker compose up -d levanta ambos contenedores; web espera a que db pase su healthcheck y aplica migraciones</text>
+</svg>

@@ -4,6 +4,9 @@ Servicio centralizado de autenticación del ecosistema **Essenz** (Nivel 1 — F
 Emite JSON Web Tokens (JWT) que el resto de los servicios del ecosistema validan
 de forma autónoma leyendo los claims (`email`, `full_name`, `roles`).
 
+> **Documentación completa en [`docs/`](docs/README.md)**: arquitectura y diagramas,
+> referencia de la API con ejemplos, guía de pruebas con capturas y manual de operaciones.
+
 ## Stack
 
 - Django 5 + Django REST Framework
