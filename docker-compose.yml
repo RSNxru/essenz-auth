@@ -1,0 +1,44 @@
+name: essenz-auth
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: essenz_auth_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-essenz_auth}
+      POSTGRES_USER: ${POSTGRES_USER:-essenz}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-essenz_dev_password}
+    volumes:
+      - essenz_auth_pgdata:/var/lib/postgresql/data
+    ports:
+      # Expuesto al host para inspección con pgAdmin/DBeaver (solo dev)
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-essenz} -d ${POSTGRES_DB:-essenz_auth}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: essenz_auth_web
+    restart: unless-stopped
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      # Hot-reload: el código del host se monta dentro del contenedor
+      - .:/app
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  essenz_auth_pgdata:
