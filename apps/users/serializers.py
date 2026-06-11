@@ -66,6 +66,53 @@ class RegisterSerializer(serializers.ModelSerializer):
         return User.objects.create_user(**validated_data)
 
 
+class LogoutSerializer(serializers.Serializer):
+    """Cuerpo del logout: el refresh token a invalidar."""
+
+    refresh = serializers.CharField(write_only=True, required=True)
+
+
+class ChangePasswordSerializer(serializers.Serializer):
+    """Cambio de contraseña del usuario autenticado."""
+
+    current_password = serializers.CharField(
+        write_only=True, required=True, style={"input_type": "password"}
+    )
+    new_password = serializers.CharField(
+        write_only=True, required=True, style={"input_type": "password"}
+    )
+    new_password_confirm = serializers.CharField(
+        write_only=True, required=True, style={"input_type": "password"}
+    )
+
+    def validate_current_password(self, value):
+        user = self.context["request"].user
+        if not user.check_password(value):
+            raise serializers.ValidationError("La contraseña actual es incorrecta.")
+        return value
+
+    def validate_new_password(self, value):
+        validate_password(value, user=self.context["request"].user)
+        return value
+
+    def validate(self, attrs):
+        if attrs["new_password"] != attrs["new_password_confirm"]:
+            raise serializers.ValidationError(
+                {"new_password_confirm": "Las contraseñas no coinciden."}
+            )
+        if attrs["current_password"] == attrs["new_password"]:
+            raise serializers.ValidationError(
+                {"new_password": "La nueva contraseña debe ser distinta de la actual."}
+            )
+        return attrs
+
+    def save(self, **kwargs):
+        user = self.context["request"].user
+        user.set_password(self.validated_data["new_password"])
+        user.save(update_fields=["password"])
+        return user
+
+
 class EssenzTokenObtainPairSerializer(TokenObtainPairSerializer):
     """Login JWT enriquecido: agrega claims útiles para el resto del ecosistema."""
 

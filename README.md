@@ -45,6 +45,12 @@ docker compose exec web python manage.py seed_roles
 docker compose exec web python manage.py createsuperuser
 ```
 
+## Tests
+
+```bash
+docker compose exec web python manage.py test apps
+```
+
 ## URLs
 
 | URL | Descripción |
@@ -62,7 +68,9 @@ docker compose exec web python manage.py createsuperuser
 | POST | `/api/v1/auth/register/` | Pública | Registro de usuario |
 | POST | `/api/v1/auth/login/` | Pública | Login → `access` + `refresh` + datos del usuario |
 | POST | `/api/v1/auth/refresh/` | Pública | Renovar access token |
+| POST | `/api/v1/auth/logout/` | Bearer | Invalidar el refresh token (blacklist) |
 | GET | `/api/v1/auth/me/` | Bearer | Usuario autenticado actual |
+| POST | `/api/v1/auth/change-password/` | Bearer | Cambiar contraseña (revoca todas las sesiones) |
 
 ### Formato de error estándar
 
